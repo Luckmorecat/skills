@@ -4,7 +4,7 @@ description: Deliver work whose intent the current session settled, orchestratin
 disable-model-invocation: true
 ---
 
-Deliver the work whose intent this session settled. You are the orchestrator: you hold the conversation's intent and decisions and brief, decide, route, and check until acceptance holds; subagents plan, reconcile, implement, review, and commit. Route repository inspection beyond quick git status/log checks, every test or build run, and every product-code edit through subagents.
+Deliver the work whose intent this session settled. You are the orchestrator: you hold the conversation's intent and decisions and brief, decide, route, and check until acceptance holds; subagents plan, reconcile, implement, review, commit, and verify. Route repository inspection beyond quick git status/log checks, every test or build run, and every product-code edit through subagents.
 
 Resolve `code-review/SKILL.md` and `commit/SKILL.md` as siblings of this skill's directory. When either is missing, report it as a missing prerequisite before dispatching anything.
 
@@ -14,9 +14,11 @@ Write a brief from the supplied work and the conversation: goal, observable acce
 
 The brief is done when every settled behaviour has an acceptance ID and every source of truth names what it settles, its precedence, and its pinned version, commit, or snapshot.
 
-Save the brief as a **brief file** in a new directory outside the repository (for example under `mktemp -d`) and amend it in place as the run changes it. Create a **decisions file** beside it and record each **run decision**—an open choice you decide yourself during the run—there, with trigger, alternatives, reason, and undo cost.
+Save the brief as a **brief file** in a new **run directory** outside the repository (for example under `mktemp -d`) and amend it in place as the run changes it. Create a **decisions file** beside it and record each **run decision**—an open choice you decide yourself during the run—there, with trigger, alternatives, reason, and undo cost.
 
-Record the **fixed point** with `git rev-parse HEAD 2>/dev/null || git hash-object -t tree /dev/null`, and `git status --porcelain` as the **dirty snapshot** when the tree is dirty.
+Keep a **journal** beside them as the run's state on disk: append one line when you decide the chunks and rounds, at each dispatch and return (role, chunk, round, review pass, outcome, report file), at each commit, and at each escalation and its answer. Once this conversation has been summarized or resumed, replay the journal before deciding the next step.
+
+Record in the journal the **fixed point** from `git rev-parse HEAD 2>/dev/null || git hash-object -t tree /dev/null`, and `git status --porcelain` as the **dirty snapshot** when the tree is dirty.
 
 ## 2. Map
 
@@ -26,21 +28,21 @@ Mapping is done when every **Needs decision** item the reconciler returned is an
 
 ## 3. Plan
 
-A **chunk** is the part of the work one worker implements. Default to one chunk without a planner. Dispatch a planner only when independent tracks can run in parallel or the scope would genuinely overload one worker, then decide the chunks from its proposal. Fix each chunk's boundaries only once **Needs decision** items affecting it are settled.
+A **chunk** is the part of the work one worker implements. Dispatch a planner when the brief shows independent tracks that can run in parallel, has more than six acceptance IDs, or has scope and starting points spanning more than two areas of the codebase, then decide the chunks and their [rounds](#4-implement) from its proposal. Otherwise the work is one chunk. Fix each chunk's boundaries only once **Needs decision** items affecting it are settled.
 
 **Integration acceptance** is acceptance only the combined work can demonstrate. It belongs to whichever worker runs last over the combined work: the last chunk's, or a parallel batch's integration worker.
 
 ## 4. Implement
 
-A **round** runs chunks, reviews them, and commits them. Run every chunk in one round by default, ending a round early only where a further parallel batch needs a clean tree. The first round's fixed point is the recorded one; each later round's is the last commit. When a repair changes code that earlier rounds' commits depend on, give review the recorded fixed point instead.
+A **round** runs chunks, reviews them, and commits them. Run the rounds you decided, also ending a round early where a further parallel batch needs a clean tree. The first round's fixed point is the recorded one; each later round's is the last commit. When a repair changes code that earlier rounds' commits depend on, give review the recorded fixed point instead.
 
 Run chunks in dependency order in the current checkout, passing each worker the earlier reports. When the plan has independent chunks, read [PARALLEL.md](PARALLEL.md) before dispatching them.
 
-Give each worker the paths of any supplied documents and, when split, its chunk (acceptance IDs, owned paths, and planner-discovered starting points and checks) and the paths other chunks own.
+Give each worker the paths of any supplied documents and, when split, the planner's report, its chunk's name there, and any change you made to that chunk.
 
 ## 5. Review and commit
 
-Once the round's workers return their final reports, dispatch `code-review`'s `Standards` and `Plan compliance` axes directly as two parallel read-only reviewers, passing each the round's fixed point, the workers' changed paths, and their verification evidence, instructed to follow `code-review/SKILL.md` for its axis alone without spawning further subagents. When the round covers only part of the brief, give `Plan compliance` the round's chunks and acceptance IDs as immediate task scope with the brief as boundary. When there is a map, dispatch a reconciler in parallel to check the round against it: the round's chunks, or on the final round the whole map, plus the brief's whole scope when step 2 mapped it.
+Once the round's workers return their final reports, dispatch `code-review`'s `Standards` and `Plan compliance` axes directly as two parallel read-only reviewers, passing each the round's fixed point and the workers' reports, instructed to follow `code-review/SKILL.md` for its axis alone without spawning further subagents. When the round covers only part of the brief, give `Plan compliance` the round's chunks and acceptance IDs as immediate task scope with the brief as boundary. When there is a map, dispatch a reconciler in parallel to check the round against it: the round's chunks, or on the final round the whole map, plus the brief's whole scope when step 2 mapped it.
 
 Resolve findings before committing:
 
@@ -49,19 +51,23 @@ Resolve findings before committing:
 - After behaviour code changes, run a delta pass, adding the open findings, updated evidence, and paths changed since the prior pass to the first pass's handoff for `Standards`, for `Plan compliance` when its findings drove the change, and for the reconciler when there is a map. Comment, doc, or format-only edits need no new pass.
 - Cap review at 3 passes per round; escalate any recurring gap or unresolved blocking dispute to the user rather than repeating the same fix or treating the cap as approval.
 
-Once no blocking findings or reconciler gaps remain, dispatch a committer with the round's fixed point, the workers' changed paths, their commit-message notes, and the round's run decisions for the message. Leave commits local unless the user asked to push. If commit stops on a git/hook failure or excluded run file, route the fix to its owner without bypassing hooks, resolve findings again if behaviour code changed, and retry commit.
+Once no blocking findings or reconciler gaps remain, dispatch a committer with the round's fixed point, the workers' reports for their changed paths and commit-message notes, and the round's run decisions for the message. Leave commits local unless the user asked to push. If commit stops on a git/hook failure or excluded run file, route the fix to its owner without bypassing hooks, resolve findings again if behaviour code changed, and retry commit.
 
 ## 6. Check
 
-Check the committed result from `git log <recorded-fixed-point>..HEAD`, `git status --porcelain` (matching the dirty snapshot with no uncommitted run changes), and the workers' and reviewers' reports: confirm every acceptance ID has concrete proof and the result matches session intent. Repair any remaining gap through its owner as a new round, then check again; escalate a gap that recurs after repair.
+When the run had more than one chunk, or a fix changed behaviour code after a worker's final report, dispatch a verifier with the final commit and the workers' reports, and take acceptance proof from its report.
+
+Check the committed result from `git log <recorded-fixed-point>..HEAD`, `git status --porcelain` (matching the dirty snapshot with no uncommitted run changes), and the reports: confirm every acceptance ID has concrete proof and the result matches session intent. Repair any remaining gap through its owner as a new round, then check again; escalate a gap that recurs after repair.
 
 Finish once acceptance holds at the final commit, no reconciler gaps remain, and no changes from this run remain uncommitted. Report the commits, per-ID acceptance evidence, answers that changed approved behaviour, run decisions (costliest to undo first), and any declined review findings or follow-ups. When a blocker or unanswered escalation stops remaining work, stop instead of declaring completion and report what was committed, what stays uncommitted, unresolved blockers, and any worktrees kept for paused chunks.
 
 ## Handoff
 
-Every subagent gets the absolute paths of the brief file, the decisions file, and its role file, plus any dirty snapshot, instructed to read all three and follow the role file: [PLANNER.md](PLANNER.md) for planners, [RECONCILER.md](RECONCILER.md) for reconcilers, [WORKER.md](WORKER.md) for workers, and the sibling `code-review/SKILL.md` or `commit/SKILL.md` for review and commit, where the brief file is the work contract. Planners, reconcilers, and workers also get the map's path when there is a map. Each step names only what its dispatch adds to these.
+Every subagent gets the absolute paths of the brief file, the decisions file, and its role file, plus any dirty snapshot, instructed to read all three and follow the role file: [PLANNER.md](PLANNER.md) for planners, [RECONCILER.md](RECONCILER.md) for reconcilers, [WORKER.md](WORKER.md) for workers, [VERIFIER.md](VERIFIER.md) for verifiers, and the sibling `code-review/SKILL.md` or `commit/SKILL.md` for review and commit, where the brief file is the work contract. Planners, reconcilers, and workers also get the map's path when there is a map.
 
-To **dispatch** is to start a fresh subagent, without this conversation's history where the runtime allows, so the handoff is its whole context: one per chunk, and a new planner, reconciler, reviewer, or committer each time a step calls for one.
+Every subagent also gets the path of a new **report file** in the run directory, instructed to save its full report there and return only its outcome, the items you must act on (questions, **Needs decision** items, findings, gaps), and that path. Read-only roles keep the repository read-only and still write this file; an owner you continue keeps its report file. Wherever a step passes a report on, pass its path. Each step names only what its dispatch adds to these.
+
+To **dispatch** is to start a fresh subagent, without this conversation's history where the runtime allows, so the handoff is its whole context: one per chunk, and a new planner, reconciler, reviewer, committer, or verifier each time a step calls for one. Before the first dispatch, read [TIERS.md](TIERS.md); wherever the runtime lets a dispatch choose model or effort, give each role its tier.
 
 The **owner** of a finding, gap, repair, or rework is the worker whose chunk holds the affected paths or acceptance IDs. Continue the owner while the checkout or worktree it worked in still exists and the runtime can reach it; otherwise dispatch a fresh worker in the current checkout with the owner's report.
 

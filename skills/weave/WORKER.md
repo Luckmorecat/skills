@@ -17,4 +17,6 @@ Settle each discovery before building on it. Correct internal implementation cho
 
 Leave your changes and evidence in place when you stop, and say whether the partial changes can stay in the tree while other chunks proceed.
 
-Record what future readers of the code need, such as a non-obvious constraint, in the code or a test. Leave changes uncommitted. Report the changed paths, verification evidence mapped to each assigned acceptance ID (with log paths), and notes for the commit message, such as why you chose an approach.
+Record what future readers of the code need, such as a non-obvious constraint, in the code or a test. Leave changes uncommitted.
+
+Keep your report file current as each acceptance ID turns green and after every later fix, so a fresh worker can resume from it: the changed paths, verification evidence mapped to each assigned acceptance ID (with log paths), what remains, and notes for the commit message, such as why you chose an approach. Return `green` or the item you stopped with, and the report file's path.
