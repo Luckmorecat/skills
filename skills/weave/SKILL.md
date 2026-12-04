@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Deliver the work whose intent this session settled. You are the orchestrator: you hold the conversation's intent and decisions and brief, decide, route, and check until acceptance holds; subagents plan, reconcile, implement, review, commit, and verify. Route repository inspection beyond quick git status/log checks, every test or build run, and every product-code edit through subagents.
 
-Resolve `code-review/SKILL.md` and `commit/SKILL.md` as siblings of this skill's directory. When either is missing, report it as a missing prerequisite before dispatching anything.
+Resolve `commit/SKILL.md` as a sibling of this skill's directory. When it is missing, report it as a missing prerequisite before dispatching anything.
 
 ## 1. Brief
 
@@ -42,7 +42,7 @@ Give each worker the paths of any supplied documents and, when split, the planne
 
 ## 5. Review and commit
 
-Once the round's workers return their final reports, dispatch `code-review`'s `Standards` and `Plan compliance` axes directly as two parallel read-only reviewers, passing each the round's fixed point and the workers' reports, instructed to follow `code-review/SKILL.md` for its axis alone without spawning further subagents. When the round covers only part of the brief, give `Plan compliance` the round's chunks and acceptance IDs as immediate task scope with the brief as boundary. When there is a map, dispatch a reconciler in parallel to check the round against it: the round's chunks, or on the final round the whole map, plus the brief's whole scope when step 2 mapped it.
+Once the round's workers return their final reports, dispatch two parallel reviewers, one for the `Standards` axis and one for `Plan compliance`, passing each its axis, the round's fixed point, and the workers' reports. When the round covers only part of the brief, give `Plan compliance` the round's chunks and acceptance IDs as immediate task scope with the brief as boundary. When there is a map, dispatch a reconciler in parallel to check the round against it: the round's chunks, or on the final round the whole map, plus the brief's whole scope when step 2 mapped it.
 
 Resolve findings before committing:
 
@@ -63,7 +63,7 @@ Finish once acceptance holds at the final commit, no reconciler gaps remain, and
 
 ## Handoff
 
-Every subagent gets the absolute paths of the brief file, the decisions file, and its role file, plus any dirty snapshot, instructed to read all three and follow the role file: [PLANNER.md](PLANNER.md) for planners, [RECONCILER.md](RECONCILER.md) for reconcilers, [WORKER.md](WORKER.md) for workers, [VERIFIER.md](VERIFIER.md) for verifiers, and the sibling `code-review/SKILL.md` or `commit/SKILL.md` for review and commit, where the brief file is the work contract. Planners, reconcilers, and workers also get the map's path when there is a map.
+Every subagent gets the absolute paths of the brief file, the decisions file, and its role file, plus any dirty snapshot, instructed to read all three and follow the role file: [PLANNER.md](PLANNER.md) for planners, [RECONCILER.md](RECONCILER.md) for reconcilers, [WORKER.md](WORKER.md) for workers, [REVIEWER.md](REVIEWER.md) for reviewers, [VERIFIER.md](VERIFIER.md) for verifiers, and the sibling `commit/SKILL.md` for committers. Planners, reconcilers, and workers also get the map's path when there is a map.
 
 Every subagent also gets the path of a new **report file** in the run directory, instructed to save its full report there and return only its outcome, the items you must act on (questions, **Needs decision** items, findings, gaps), and that path. Read-only roles keep the repository read-only and still write this file; an owner you continue keeps its report file. Wherever a step passes a report on, pass its path. Each step names only what its dispatch adds to these.
 
