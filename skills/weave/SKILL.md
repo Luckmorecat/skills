@@ -16,7 +16,7 @@ The brief is done when every settled behaviour has an acceptance ID and every so
 
 Save the brief as a **brief file** in a new **run directory** outside the repository (for example under `mktemp -d`) and amend it in place as the run changes it. Create a **decisions file** beside it and record each **run decision**—an open choice you decide yourself during the run—there, with trigger, alternatives, reason, and undo cost.
 
-Keep a **journal** beside them as the run's state on disk: append one line when you decide the chunks and rounds, at each dispatch and return (role, chunk, round, review pass, outcome, report file), at each commit, and at each escalation and its answer. Once this conversation has been summarized or resumed, replay the journal before deciding the next step.
+Keep a **journal** beside them as the run's state on disk: append one line when you decide the chunks and rounds, at each dispatch and return (role, chunk, round, review pass, outcome, report file), at each commit, and at each escalation and its answer. Send each append in the same message as your next dispatch or command, so journaling adds no turn of its own. Once this conversation has been summarized or resumed, replay the journal before deciding the next step.
 
 Record in the journal the **fixed point** from `git rev-parse HEAD 2>/dev/null || git hash-object -t tree /dev/null`, and `git status --porcelain` as the **dirty snapshot** when the tree is dirty.
 
