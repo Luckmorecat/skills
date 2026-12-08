@@ -30,7 +30,7 @@ Eighteen workflow skills for shaping an idea, resolving design decisions, auditi
 | Where you are | Run |
 | --- | --- |
 | An idea or feature needs exploration | `define` |
-| Settled context needs a delivery contract | `contract` |
+| Settled context is moving to another session or needs a work contract | `contract` |
 | A small change with a settled scope | `contract`, then `land` |
 | Settled work, infra/setups, or quick fixes to run directly without TDD or review ceremony | `wire` |
 | A small change settled in the current session, with context to preserve | `weave` |
@@ -54,7 +54,7 @@ Eighteen workflow skills for shaping an idea, resolving design decisions, auditi
 
 `define` combines the former `shape` and `define` exploration flows. It works from a vague idea or a concrete feature, using question rounds, scenario checks, and targeted inline or subagent discovery to resolve consequential choices. It finishes with a conversational recap of purpose, scope, scenarios, settled decisions, and remaining uncertainties. The user chooses what happens next.
 
-`contract` turns settled context into a self-contained delivery contract when invoked. It derives acceptance examples from agreed behavior and surfaces missing decisions without repeating the exploration. `slice` alone owns sizing, splitting, ordering, and preparing future work. `next-slice` implements an eligible slice, records findings, and hands planning blockers back without replanning. Newly discovered consequential choices and changes to approved intent can be explored with `define`; agreed changes must be reflected in the plan and any supplied contract before dependent work proceeds.
+`contract` turns settled conversation or documents into a self-contained work contract for a fresh execution or planning session without repeating the exploration. It separates normative intent (goal, scope, `AC-*` acceptance mapped to verification, settled and ruled-out decisions, delegated discretion, precedence rules, pinned sources of truth, and blocking vs non-blocking gaps) from point-in-time session handoff context (verified starting points, codebase gotchas, and workspace state), leaving the repository read-only. `slice` alone owns sizing, splitting, ordering, and preparing future work. `next-slice` implements an eligible slice, records findings, and hands planning blockers back without replanning. Newly discovered consequential choices and changes to approved intent can be explored with `define`; agreed changes must be reflected in the plan and any supplied contract before dependent work proceeds.
 
 `design` frames a named technical question, inspects evidence, compares alternatives against explicit criteria, and checks the recommendation against concrete scenarios. It finishes with a conversational summary of settled technical decisions, proposed contract additions or changes, and remaining uncertainties without editing files. Use it when you want deeper design work; `define` still resolves consequential decisions on its own. Missing evidence produces a bounded investigation, and affected slice plans return to `slice` for revision.
 
