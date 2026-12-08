@@ -19,4 +19,4 @@ Leave your changes and evidence in place when you stop, and say whether the part
 
 Record what future readers of the code need, such as a non-obvious constraint, in the code or a test. Leave changes uncommitted.
 
-Keep your report file current as each acceptance ID turns green and after every later fix, so a fresh worker can resume from it: the changed paths, verification evidence mapped to each assigned acceptance ID (with log paths), what remains, and notes for the commit message, such as why you chose an approach. Return `green` or the item you stopped with, and the report file's path.
+Keep your report file current as each acceptance ID turns green and after every later fix, re-proving the acceptance IDs the fix touches, so the orchestrator can take proof from it and a fresh worker can resume from it: the changed paths, verification evidence mapped to each assigned acceptance ID (with log paths), what remains, and notes for the commit message, such as why you chose an approach. Return `green` or the item you stopped with, and the report file's path.

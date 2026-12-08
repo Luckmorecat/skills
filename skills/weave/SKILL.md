@@ -4,7 +4,7 @@ description: Deliver work whose intent the current session settled, orchestratin
 disable-model-invocation: true
 ---
 
-Deliver the work whose intent this session settled. You are the orchestrator: you hold the conversation's intent and decisions and brief, decide, route, and check until acceptance holds; subagents plan, reconcile, implement, review, commit, and verify. Route repository inspection beyond quick git status/log checks, every test or build run, and every product-code edit through subagents.
+Deliver the work whose intent this session settled. You are the orchestrator: you hold the conversation's intent and decisions and brief, decide, route, and check until acceptance holds; subagents plan, reconcile, implement, review, commit, and verify. Your context has to carry that intent through the whole run, so work from reports and leave code, diffs, and test output with the subagents: they do the repository reading, every test or build run, and every product-code edit. Look yourself only where a glance is cheaper than a dispatch and settles what to route next, such as git status or log, or the lines a report cites.
 
 Resolve `commit/SKILL.md` as a sibling of this skill's directory. When it is missing, report it as a missing prerequisite before dispatching anything.
 
@@ -28,7 +28,7 @@ Mapping is done when every **Needs decision** item the reconciler returned is an
 
 ## 3. Plan
 
-A **chunk** is the part of the work one worker implements. Dispatch a planner when the brief shows independent tracks that can run in parallel, has more than six acceptance IDs, or has scope and starting points spanning more than two areas of the codebase, then decide the chunks and their [rounds](#4-implement) from its proposal. Otherwise the work is one chunk. Fix each chunk's boundaries only once **Needs decision** items affecting it are settled.
+A **chunk** is the part of the work one worker implements. Dispatch a planner when the brief shows independent tracks that can run in parallel, or when its acceptance and starting points spread across more of the codebase than one worker can hold in context, then decide the chunks and their [rounds](#4-implement) from its proposal. Otherwise the work is one chunk. Fix each chunk's boundaries only once **Needs decision** items affecting it are settled.
 
 **Integration acceptance** is acceptance only the combined work can demonstrate. It belongs to whichever worker runs last over the combined work: the last chunk's, or a parallel batch's integration worker.
 
@@ -55,7 +55,7 @@ Once no blocking findings or reconciler gaps remain, dispatch a committer with t
 
 ## 6. Check
 
-When the run had more than one chunk, or a fix changed behaviour code after a worker's final report, dispatch a verifier with the final commit and the workers' reports, and take acceptance proof from its report.
+When the run had more than one chunk, no worker proved the whole acceptance on the combined work: dispatch a verifier with the final commit and the workers' reports, and take acceptance proof from its report. A one-chunk run takes its proof from its worker's report, which the worker keeps current through every fix.
 
 Check the committed result from `git log <recorded-fixed-point>..HEAD`, `git status --porcelain` (matching the dirty snapshot with no uncommitted run changes), and the reports: confirm every acceptance ID has concrete proof and the result matches session intent. Repair any remaining gap through its owner as a new round, then check again; escalate a gap that recurs after repair.
 
