@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ldefine"
+  short_description: "Grill ideas and settle feature decisions through terse replies"
+policy:
+  allow_implicit_invocation: false

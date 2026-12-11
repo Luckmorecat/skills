@@ -1,12 +1,13 @@
 # Striker skills
 
-Eighteen workflow skills for shaping an idea, resolving design decisions, auditing usability, adopting a chosen prototype into the current system, planning implementation, implementing work, delivering one green slice at a time or several in parallel, handing settled work to subagents, running Codex review loops, reviewing and committing changes, stripping comments, and explaining a topic visually.
+Nineteen workflow skills for shaping an idea, resolving design decisions, auditing usability, adopting a chosen prototype into the current system, planning implementation, implementing work, delivering one green slice at a time or several in parallel, handing settled work to subagents, running Codex review loops, reviewing and committing changes, stripping comments, and explaining a topic visually.
 
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
 | `define` | Explore and grill an idea or feature; resolve consequential decisions. |
+| `ldefine` | `define` with terse replies: `ok` accepts a round's recommendations, and each round opens with what settled and what is still open. |
 | `contract` | Write a work contract from settled conversation or documents. |
 | `design` | Resolve a focused technical decision and summarize proposed contract updates. |
 | `ux` | Audit an interface through its users' tasks and recommend usability improvements. |
@@ -30,6 +31,7 @@ Eighteen workflow skills for shaping an idea, resolving design decisions, auditi
 | Where you are | Run |
 | --- | --- |
 | An idea or feature needs exploration | `define` |
+| The same exploration, answered in one-line replies | `ldefine` |
 | Settled context is moving to another session or needs a work contract | `contract` |
 | A small change with a settled scope | `contract`, then `land` |
 | Settled work, infra/setups, or quick fixes to run directly without TDD or review ceremony | `wire` |
@@ -53,6 +55,8 @@ Eighteen workflow skills for shaping an idea, resolving design decisions, auditi
 `wire` is the direct, low-ceremony path for running settled work, infra/setups, or quick requests inline without TDD or review overhead: it verifies assumptions, guards against irreversible or external side effects, proves each scenario with the lightest concrete check, audits the diff, and leaves changes uncommitted. `land` carries the full test-first implementation steps, then runs `code-review` and hands the reviewed tree to `commit`. `weave` workers take those same test-first steps from its `WORKER.md`; each carries its own copy so it installs on its own—change those two together. `weave`'s `RECONCILER.md` likewise carries `adopt`'s mapping and precedence defaults, generalised from a prototype to any source of truth: `silent` stands for `adopt`'s `unshown`, and `added` covers behaviour a source requires that the system lacks. Change the two together. `weave`'s `REVIEWER.md` carries `code-review`'s two axes, severity rules, and smell baseline, adapted to a round's fixed point, brief, and run decisions. Change the two together.
 
 `define` combines the former `shape` and `define` exploration flows. It works from a vague idea or a concrete feature, using question rounds, scenario checks, and targeted inline or subagent discovery to resolve consequential choices. It finishes with a conversational recap of purpose, scope, scenarios, settled decisions, and remaining uncertainties. The user chooses what happens next.
+
+`ldefine` is a fork of `define` with a reply protocol. Each batch is ordered by blast radius, so the question that would reshape the most comes first. `ok` accepts every recommendation in the round, `ok, 2B` accepts all but one, and `2B` settles a single question. The next message opens with how the reply was read and a tally of the questions still open, which are re-asked under their original numbers.
 
 `contract` turns settled conversation or documents into a self-contained work contract for a fresh execution or planning session without repeating the exploration. It separates normative intent (goal, scope, `AC-*` acceptance mapped to verification, settled and ruled-out decisions, delegated discretion, precedence rules, pinned sources of truth, and blocking vs non-blocking gaps) from point-in-time session handoff context (verified starting points, codebase gotchas, and workspace state), leaving the repository read-only. `slice` alone owns sizing, splitting, ordering, and preparing future work. `next-slice` implements an eligible slice, records findings, and hands planning blockers back without replanning. Newly discovered consequential choices and changes to approved intent can be explored with `define`; agreed changes must be reflected in the plan and any supplied contract before dependent work proceeds.
 
@@ -100,7 +104,7 @@ List the available skills:
 npx skills add Luckmorecat/skills --list
 ```
 
-Install all eighteen globally for Codex:
+Install all nineteen globally for Codex:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent codex --skill '*' --yes
@@ -119,7 +123,7 @@ npx skills add Luckmorecat/skills --global --agent codex \
 
 ## Install for Claude Code
 
-Install all eighteen globally for Claude Code:
+Install all nineteen globally for Claude Code:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent claude-code --skill '*' --yes
