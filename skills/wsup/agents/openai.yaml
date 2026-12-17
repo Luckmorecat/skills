@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wsup"
+  short_description: "Report the Slack mentions and DMs that still need you"
+  default_prompt: "Use $wsup to report what in Slack still needs me."
+policy:
+  allow_implicit_invocation: false

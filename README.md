@@ -1,6 +1,6 @@
 # Striker skills
 
-Nineteen workflow skills for shaping an idea, resolving design decisions, auditing usability, adopting a chosen prototype into the current system, planning implementation, implementing work, delivering one green slice at a time or several in parallel, handing settled work to subagents, running Codex review loops, reviewing and committing changes, stripping comments, and explaining a topic visually.
+Twenty workflow skills for shaping an idea, resolving design decisions, auditing usability, adopting a chosen prototype into the current system, planning implementation, implementing work, delivering one green slice at a time or several in parallel, handing settled work to subagents, running Codex review loops, reviewing and committing changes, stripping comments, explaining a topic visually, and triaging Slack.
 
 ## Skills
 
@@ -25,6 +25,7 @@ Nineteen workflow skills for shaping an idea, resolving design decisions, auditi
 | `no-comments` | Delete comments from a change through an isolated subagent and report refactor targets. Manual invocation only. |
 | `show-me` | Explain the current topic visually with diagrams, code-shape sketches, or an HTML artifact. Manual invocation only. |
 | `sol-loop` | Review a change with GPT Sol through the Codex CLI, fixing findings in rounds until it approves. |
+| `wsup` | Report the Slack mentions and DMs that still need you. Manual invocation only. |
 
 ## Workflow
 
@@ -49,6 +50,7 @@ Nineteen workflow skills for shaping an idea, resolving design decisions, auditi
 | Comments narrate a change or excuse workarounds | `no-comments`, then `design` or `land` for its open flags |
 | A discussion needs a picture | `show-me` |
 | A change needs a second model's review before a PR | `sol-loop` |
+| You want to know what in Slack is waiting on you | `wsup` |
 
 `land` and `next-slice` run `code-review` themselves or through a subagent. Run it directly to review a branch, a pull request, or anything since a commit.
 
@@ -80,6 +82,8 @@ Nineteen workflow skills for shaping an idea, resolving design decisions, auditi
 
 `sol-loop` runs a read-only GPT Sol review loop through its `bin/review` CLI (defaulting to `codex exec` with `gpt-6.2-sol` at `xhigh`, overridable via CLI flags or `SOL_LOOP_*` env vars), resuming the same Codex thread for later rounds with fresh-thread fallback including prior findings, cumulative usage tracking, and before/after diff stats. It answers each finding with the smallest fix or evidence-backed pushback, stops at approval or `nit`-only (or after three rounds, five for security/auth/data-loss/concurrency risks), and never pushes unless asked. Adapted from sol-loop in [tstack](https://github.com/t3dotgg/tstack/tree/main/skills/sol-loop) (MIT, © 2026 Theo Browne), with the T3 orchestrator route replaced by the Codex CLI.
 
+`wsup` triages Slack through the session's Slack tools and stops when there are none. It searches mentions, incoming DMs, and the user's own messages over a window that defaults to everything since the last run (`today`, `7d`, or a date override it), then settles each ask as needing a reply, promised, handled, or needing none. The report puts what needs a reply first, then open promises, then one line per day of what was handled, each item linked to its message. Asks and promises still open carry over between runs in `wsup/state.json` under the storage root until they are answered, dropped, or 14 days old. It reads Slack and sends nothing.
+
 ## Where plans live
 
 Contracts and slice plans live outside the repository. `define` presents its recap in the conversation. Saved contracts and plans use this storage root:
@@ -88,6 +92,7 @@ Contracts and slice plans live outside the repository. `define` presents its rec
 ${STRIKER_ROOT:-${XDG_STATE_HOME:-$HOME/.local/state}/striker}/
   contracts/<repo>/<slug>-<date>/contract.md
   plans/<repo>/<slug>-<date>/{plan,NN-slug,log}.md
+  wsup/state.json
 ```
 
 `plan.md` holds shared context and the dependency/status table. Each slice has its own outcome, acceptance, and verification; `log.md` holds recovery state and evidence. `run-plan-parallel` adds `checkpoints/<ID>.md` and `worktrees/<ID>/` beside them while slices are in flight; worktrees move under the storage root when the plan directory is inside the repository. Plans remain self-contained whether their source is conversation or a contract. Existing plans retain their layout and checkpoint history; `next-slice` can still execute prepared slices from the older spine/map format.
@@ -104,7 +109,7 @@ List the available skills:
 npx skills add Luckmorecat/skills --list
 ```
 
-Install all nineteen globally for Codex:
+Install all twenty globally for Codex:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent codex --skill '*' --yes
@@ -123,7 +128,7 @@ npx skills add Luckmorecat/skills --global --agent codex \
 
 ## Install for Claude Code
 
-Install all nineteen globally for Claude Code:
+Install all twenty globally for Claude Code:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent claude-code --skill '*' --yes
@@ -132,6 +137,8 @@ npx skills add Luckmorecat/skills --global --agent claude-code --skill '*' --yes
 ## Portability
 
 One `SKILL.md` serves both runtimes. For manually invoked skills, `disable-model-invocation: true` in the frontmatter keeps Claude Code from auto-loading the skill; `policy.allow_implicit_invocation: false` in `agents/openai.yaml` does the same for Codex. Each host ignores the other's, so there is no per-runtime fork to maintain.
+
+`wsup` also sets `model: sonnet`, which Claude Code applies to the turn when the skill is invoked by name. In a same-day trial Sonnet found the same open asks as a frontier model in about a third of the time, while Haiku marked one of them handled.
 
 Skill bodies name other skills in plain backticks rather than with a `$` or `/` prefix, because the two hosts spell invocation differently and a body that hardcodes one is wrong on the other.
 
