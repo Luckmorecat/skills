@@ -67,7 +67,7 @@ Every subagent gets the absolute paths of the brief file, the decisions file, an
 
 Every subagent also gets the path of a new **report file** in the run directory, instructed to save its full report there and return only its outcome, the items you must act on (questions, **Needs decision** items, findings, gaps), and that path. Read-only roles keep the repository read-only and still write this file; an owner you continue keeps its report file. Wherever a step passes a report on, pass its path. Each step names only what its dispatch adds to these.
 
-To **dispatch** is to start a fresh subagent, without this conversation's history where the runtime allows, so the handoff is its whole context: one per chunk, and a new planner, reconciler, reviewer, committer, or verifier each time a step calls for one. Before the first dispatch, read [TIERS.md](TIERS.md); wherever the runtime lets a dispatch choose model or effort, give each role its tier.
+To **dispatch** is to start a fresh subagent, without this conversation's history where the runtime allows, so the handoff is its whole context: one per chunk, and a new planner, reconciler, reviewer, committer, or verifier each time a step calls for one.
 
 The **owner** of a finding, gap, repair, or rework is the worker whose chunk holds the affected paths or acceptance IDs. Continue the owner while the checkout or worktree it worked in still exists and the runtime can reach it; otherwise dispatch a fresh worker in the current checkout with the owner's report.
 
