@@ -1,0 +1,42 @@
+# Lenses
+
+Pick the lenses that fit the work and adapt the questions to it. Each critic gets one lens; two models may share a lens when a second opinion matters more than coverage. Name the parts to score in the brief, and keep them the same in every round.
+
+## Feature or code change
+
+One critic can cover this whole lens. In a gate, give it to both critics.
+
+| Part to score | Weight | Questions |
+| --- | --- | --- |
+| Correct | 35% | Races, stuck states, odd values, interruptions, failure half way. Does everything that worked before still work? |
+| Purpose | 25% | Does it solve the request for an ordinary user, from start to finish? What would annoy or confuse them? Which abilities were lost? |
+| Tests | 15% | Do they exercise the real behaviour? Could they pass while the feature is broken? Which important case is missing? |
+| Code | 15% | Is it small and clear? Is anything over-built or outside the request? |
+| Docs | 10% | Are comments, docs, and claims about browsers or platforms true? |
+
+Have the critic say what it knows and what it only suspects about platforms it cannot run.
+
+## Interface or visual design
+
+Give critics final pictures of every important state, including the most crowded one, beside the old version, the user's reference, and anything the user rejected. For Look, place the old version and the reference on the scale, for example 5 and 9.
+
+- **Look** (Fable and Opus, separately). Parts: style and finish; closeness to the reference without copying it; a character of its own; art and interface belonging together. Also ask: "Would someone who sent this reference and rejected those styles choose this?"
+- **Use.** Parts: reading (order, text size, contrast); tapping (size, spacing, accidents); knowing what to do (the main action is clear); hard conditions (crowded and extreme states, dim rooms, bright sun, colour-blind users).
+- **Faithful and buildable** (for mockups). Parts: same facts, choices, and rules as the real product; possible with its technology; which new art or licences it needs.
+
+## Art
+
+- **Drawing:** structure, anatomy, overlap, one consistent light, depth.
+- **Craft:** line, shapes, stray marks, noise, palette, the same finish everywhere.
+- **Style, likeness, clarity** (three scores): fits the reference; is unmistakably the subject; reads at once at real size, with the eye landing where it should. Check with blurred and greyscale copies.
+- **Taste:** charm, mood, focus, one hand throughout. Would someone who loves the reference save or share it?
+
+## Plan
+
+Critics attack the plan before anything is built. Ask for a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score, unless the user set a mark.
+
+- **The people it is for:** does it give them what they want, and why would they care or come back?
+- **Numbers:** balance, cost, limits, and money, worked through with real cases and ways to abuse them.
+- **Building it:** hidden work, order, risks, what breaks for existing users or data, what to cut.
+
+A researcher is not a critic: it brings sources on how others solved the problem, and the critics judge the plan with those in hand.

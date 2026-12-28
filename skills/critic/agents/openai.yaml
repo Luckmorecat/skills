@@ -1,0 +1,4 @@
+interface:
+  display_name: "Critic"
+  short_description: "Judge work with independent critics, once or until it passes"
+  default_prompt: "Use $critic to have an independent critic judge the current work."
