@@ -1,6 +1,8 @@
 # Lenses
 
-Pick the lenses that fit the work and adapt the questions to it. Each critic in a group gets one lens; two models may share a lens when a second opinion matters more than coverage. A critic working alone takes every lens that fits, and in a gate scores all their parts. Name the parts to score in the brief, and keep them the same in every round. Parts without a weight count equally.
+Pick the lenses that fit the work and adapt the questions to it. Each critic in a group gets one lens; two models may share a lens when a second opinion matters more than coverage. A critic working alone takes every lens that fits, and in a gate scores all their parts. Name the parts to score in the brief, and keep them the same in every round. Parts without a weight count equally. Leave out a part with nothing to judge, such as closeness to a reference nobody gave.
+
+For a gate on work that is both a feature and an interface, use the two Feature critics and a third on Use, and add the Look critics if the look changed.
 
 ## Feature or code change
 
