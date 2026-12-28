@@ -1,10 +1,10 @@
 # Lenses
 
-Pick the lenses that fit the work and adapt the questions to it. Each critic gets one lens; two models may share a lens when a second opinion matters more than coverage. Name the parts to score in the brief, and keep them the same in every round. Parts without a weight count equally.
+Pick the lenses that fit the work and adapt the questions to it. Each critic in a group gets one lens; two models may share a lens when a second opinion matters more than coverage. A critic working alone takes every lens that fits, and in a gate scores all their parts. Name the parts to score in the brief, and keep them the same in every round. Parts without a weight count equally.
 
 ## Feature or code change
 
-One critic can cover this whole lens. In a gate, give it to both critics.
+In a gate, give this whole lens to both critics.
 
 | Part to score | Weight | Questions |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ For a guide, a proposal, a skill, or a prompt. In a gate, one critic reads it wh
 
 ## Plan
 
-Critics attack the plan before anything is built. Each critic takes one of these and gives a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score. If the user set a mark for the plan, every critic of the gate scores all three as parts.
+Critics attack the plan before anything is built. Each critic takes one of these (with two critics, one takes the first two) and gives a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score. If the user set a mark for the plan, every critic of the gate scores all three as parts.
 
 - **The people it is for:** does it give them what they want, and why would they care or come back?
 - **Numbers:** balance, cost, limits, and money, worked through with real cases and ways to abuse them.
