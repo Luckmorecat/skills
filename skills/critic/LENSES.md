@@ -26,10 +26,8 @@ Give critics final pictures of every important state, including the most crowded
 
 ## Art
 
-- **Drawing:** structure, anatomy, overlap, one consistent light, depth.
-- **Craft:** line, shapes, stray marks, noise, palette, the same finish everywhere.
-- **Style, likeness, clarity** (three scores): fits the reference; is unmistakably the subject; reads at once at real size, with the eye landing where it should. Check with blurred and greyscale copies.
-- **Taste:** charm, mood, focus, one hand throughout. Would someone who loves the reference save or share it?
+- **Picture** (Fable and Opus, separately). Parts: drawing (structure, anatomy, overlap, one consistent light, depth); craft (line, shapes, stray marks, noise, palette, the same finish everywhere); style and likeness (fits the reference and is unmistakably the subject); taste (charm, mood, one hand throughout). Also ask: "Would someone who loves the reference save or share it?"
+- **Use.** Parts: clarity (reads at once at real size, also in blurred and greyscale copies); focus (the eye lands where it should); place (holds up beside whatever it will be shown with).
 
 ## Documents and instructions
 
@@ -40,7 +38,7 @@ For a guide, a proposal, a skill, or a prompt. In a gate, one critic reads it wh
 
 ## Plan
 
-Critics attack the plan before anything is built. Ask for a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score, unless the user set a mark.
+Critics attack the plan before anything is built. Each critic takes one of these and gives a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score. If the user set a mark for the plan, every critic of the gate scores all three as parts.
 
 - **The people it is for:** does it give them what they want, and why would they care or come back?
 - **Numbers:** balance, cost, limits, and money, worked through with real cases and ways to abuse them.
