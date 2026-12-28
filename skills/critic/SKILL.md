@@ -1,9 +1,9 @@
 ---
 name: critic
-description: Run independent critics over work and act on what they find, once or in scored rounds until it passes. Use whenever the user asks for a critic, critics gate, critique gate, independent critique, or taste critic; names a model to judge the work ("fable 5.2 high as critic"); or sets a passing mark or threshold for work to reach, even as one clause of a larger request ("orchestrate this, use a critics gate"). Covers features, code, UI and visual design, art, and plans before they are built. A plain "code review" or "review gate" with no critic belongs to code-review.
+description: Run independent critics over work and act on what they find, once or in scored rounds until it passes. Use whenever the user asks for a critic, critics gate, critique gate, independent critique, or taste critic; names a model to judge the work ("fable 5.2 high as critic"); or sets a passing mark or threshold for work to reach, even as one clause of a larger request ("orchestrate this, use a critics gate"). Covers features, code, UI and visual design, art, and plans before they are built.
 ---
 
-A critic answers "is this good enough for the person who asked for it?" Code review answers "is this diff correct?" Critics are only worth their cost while they stay independent, so protect that first: they judge the work itself, without your opinion of it.
+A critic answers "is this good enough for the person who asked for it?" Critics are only worth their cost while they stay independent, so protect that first: they judge the work itself, without your opinion of it.
 
 You coordinate: choose the critics, brief them, check their claims, get the fixes made, and report. Critics never edit the work.
 
@@ -15,8 +15,6 @@ You coordinate: choose the critics, brief them, check their claims, get the fixe
 | "critics gate", "critique gate", a mark, "loop until" | **Gate**: several critics score in rounds until the work passes |
 | "critique before implementing" | **Plan critique**: 2–3 critics on the plan, plus a researcher if asked. Revise the plan, show it, and build nothing until the user approves it |
 | "critic answering the questions you would ask me" | **Stand-in**: see [Stand-in](#6-stand-in) |
-
-"Critic + review gate" is two separate passes on the same version, side by side. Run `code-review` as its own pass, show neither side the other's findings, then settle both lists together. When the user asks for the review after a critics gate, it runs on the final merged result with fresh reviewers.
 
 The user's own numbers, models, and critics win. Otherwise use the defaults below, and say in one line which ones you picked.
 
