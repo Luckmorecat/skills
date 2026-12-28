@@ -76,11 +76,11 @@ Twenty-one workflow skills for shaping an idea, resolving design decisions, audi
 
 `stitch` is the quota-friendly companion to `weave` for settled changes that do not need a planner, parallel worktrees, or source-of-truth reconciliation. The main thread keeps intent and writes a compact brief including already-known starting points (file paths, symbols, and check commands), then dispatches one lean worker following its `WORKER.md`. That worker implements, verifies green, runs an independent read-only review loop through `bin/review` (defaulting to `codex exec` with `gpt-6.2-sol` at `xhigh`, configurable separately via `${XDG_CONFIG_HOME:-$HOME/.config}/stitch/review.json`, `STITCH_REVIEW_*` env vars, or CLI flags, including custom CLI backends) checking both code quality and verbatim brief compliance, fixes accepted findings, and commits its owned paths directly without spawning a separate committer subagent. When `bin/review` reports `fallback_needed` or fallback-only review is requested, the worker reads `FALLBACK.md` and dispatches a single isolated review subagent itself where nested subagents are supported, or stops uncommitted for the orchestrator to run that fallback review and commit.
 
-`critic` asks whether work is good enough for the person who asked for it. It runs one critic for a verdict, a gate of several critics that score in rounds until all of them give the mark (8.5 by default, one of them Fable at high effort), a critique of a plan before it is built, or a stand-in that answers taste questions for the user. Critics are fresh subagents that follow its `CRITIC.md` through one lens from `LENSES.md`. They get the user's own words and the pinned work, and never the mark, earlier scores, or each other's findings. The main thread checks each claim, settles every finding, and stops after two rounds without progress or five in all.
-
 `run-plan` delegates all substantive work, running one `next-slice` subagent at a time. A reconciler subagent repairs blockers within the agreed plan and escalates plan changes to the user. Independent slices may continue while affected work waits for an answer. When you ask it to run autonomously, the reconciler decides those changes itself except for hard stops such as data loss, security, public contracts, or cost. It records each decision for review, alerts you at once when two or more slices build on one, and ends with a report of decisions made on your behalf.
 
 `run-plan-parallel` follows `run-plan` but runs up to three eligible slices at once, each in its own worktree and branch from the current tip, with its own instances of the resources its verification needs. It requires a clean tree and serializes slices likely to touch the same files or to share a resource that cannot be duplicated. Workers follow `next-slice` but keep their checkpoints in per-slice files, leaving the rest of the plan directory to one subagent at a time. An integrator rebases and re-verifies each committed slice, then fast-forwards the target branch; a slice is complete only once integrated, and an interrupted integration resumes where it stopped. Blockers go through its own reconciler under the same autonomy rules as `run-plan`; gaps no slice owns become new slices.
+
+`critic` asks whether work is good enough for the person who asked for it. It runs one critic for a verdict, a gate of several critics that score in rounds until all of them give the mark (8.5 by default, one of them Fable at high effort), a critique of a plan before it is built, or a stand-in that answers questions such as taste for the user. Critics are fresh subagents that follow its `CRITIC.md` through one lens from `LENSES.md`. Their brief holds the user's own words and the pinned work, and leaves out the mark, earlier scores, and each other's findings. The main thread checks each claim, settles every finding, and stops after two rounds without progress or five in all.
 
 `no-comments` sends a fresh subagent to delete comments from the named files or the current diff, keeping only license headers, tool directives, public API docs, constraints imposed by code we cannot change, and a few suppressions. A comment excusing a surprise in our own code dies, and its symbol is flagged `MUST KILL` with the reshape that would make it obvious. The skill audits the sweep, restores deletions that meet an exception, fixes trivial flags, and reports the rest for `design` or `land` without refactoring further. Adapted from Comment Sicko in [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, © 2026 Lauren Tan).
 
@@ -113,7 +113,7 @@ List the available skills:
 npx skills add Luckmorecat/skills --list
 ```
 
-Install all twenty globally for Codex:
+Install all twenty-one globally for Codex:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent codex --skill '*' --yes
@@ -132,7 +132,7 @@ npx skills add Luckmorecat/skills --global --agent codex \
 
 ## Install for Claude Code
 
-Install all twenty globally for Claude Code:
+Install all twenty-one globally for Claude Code:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent claude-code --skill '*' --yes

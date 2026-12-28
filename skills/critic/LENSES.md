@@ -1,6 +1,6 @@
 # Lenses
 
-Pick the lenses that fit the work and adapt the questions to it. Each critic gets one lens; two models may share a lens when a second opinion matters more than coverage. Name the parts to score in the brief, and keep them the same in every round.
+Pick the lenses that fit the work and adapt the questions to it. Each critic gets one lens; two models may share a lens when a second opinion matters more than coverage. Name the parts to score in the brief, and keep them the same in every round. Parts without a weight count equally.
 
 ## Feature or code change
 
@@ -22,7 +22,7 @@ Give critics final pictures of every important state, including the most crowded
 
 - **Look** (Fable and Opus, separately). Parts: style and finish; closeness to the reference without copying it; a character of its own; art and interface belonging together. Also ask: "Would someone who sent this reference and rejected those styles choose this?"
 - **Use.** Parts: reading (order, text size, contrast); tapping (size, spacing, accidents); knowing what to do (the main action is clear); hard conditions (crowded and extreme states, dim rooms, bright sun, colour-blind users).
-- **Faithful and buildable** (for mockups). Parts: same facts, choices, and rules as the real product; possible with its technology; which new art or licences it needs.
+- **Faithful and buildable** (one more critic, only for mockups). Parts: same facts, choices, and rules as the real product; possible with its technology; which new art or licences it needs.
 
 ## Art
 
@@ -30,6 +30,13 @@ Give critics final pictures of every important state, including the most crowded
 - **Craft:** line, shapes, stray marks, noise, palette, the same finish everywhere.
 - **Style, likeness, clarity** (three scores): fits the reference; is unmistakably the subject; reads at once at real size, with the eye landing where it should. Check with blurred and greyscale copies.
 - **Taste:** charm, mood, focus, one hand throughout. Would someone who loves the reference save or share it?
+
+## Documents and instructions
+
+For a guide, a proposal, a skill, or a prompt. In a gate, one critic reads it whole and the other uses it: follows it on real requests, or acts on it as its reader would, and notes every guess.
+
+- **Reading.** Parts: purpose (gives its readers what was asked for); correct (true, complete, no contradictions); clear (understood the first time, nothing longer than it needs to be); fit (tone, layout, and links of the place it lives in).
+- **Using.** Parts: finding it when it is needed; following it to the end; the result it leads to.
 
 ## Plan
 
