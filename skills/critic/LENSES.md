@@ -2,7 +2,7 @@
 
 Pick the lenses that fit the work and adapt the questions to it. Each critic in a group gets one lens; two models may share a lens when a second opinion matters more than coverage. A critic working alone takes every lens that fits, and in a gate scores all their parts. Name the parts to score in the brief, and keep them the same in every round. Parts without a weight count equally. Leave out a part with nothing to judge, such as closeness to a reference nobody gave.
 
-For a gate on work that is both a feature and an interface, use the two Feature critics and a third on Use, and add the Look critics if the look changed.
+A new feature that brings its own screens gets the two Feature critics and a third on Use. A redesign of screens that already work is interface work.
 
 ## Feature or code change
 
@@ -10,11 +10,9 @@ In a gate, give this whole lens to both critics.
 
 | Part to score | Weight | Questions |
 | --- | --- | --- |
+| Purpose | 50% | Does it solve the request for an ordinary user, from start to finish? What would annoy or confuse them? Which abilities were lost, and what is there that nobody asked for? |
 | Correct | 35% | Races, stuck states, odd values, interruptions, failure half way. Does everything that worked before still work? |
-| Purpose | 25% | Does it solve the request for an ordinary user, from start to finish? What would annoy or confuse them? Which abilities were lost? |
-| Tests | 15% | Do they exercise the real behaviour? Could they pass while the feature is broken? Which important case is missing? |
-| Code | 15% | Is it small and clear? Is anything over-built or outside the request? |
-| Docs | 10% | Are comments, docs, and claims about browsers or platforms true? |
+| Honest | 15% | Is what the report, docs, and tests claim true? Could the tests pass while the feature is broken? |
 
 Have the critic say what it knows and what it only suspects about platforms it cannot run.
 
@@ -23,7 +21,7 @@ Have the critic say what it knows and what it only suspects about platforms it c
 Give critics final pictures of every important state, including the most crowded one, beside the old version, the user's reference, and anything the user rejected. For Look, place the old version and the reference on the scale, for example 5 and 9.
 
 - **Look** (Fable and Opus, separately). Parts: style and finish; closeness to the reference without copying it; a character of its own; art and interface belonging together. Also ask: "Would someone who sent this reference and rejected those styles choose this?"
-- **Use.** Parts: reading (order, text size, contrast); tapping (size, spacing, accidents); knowing what to do (the main action is clear); hard conditions (crowded and extreme states, dim rooms, bright sun, colour-blind users).
+- **Use.** Parts: reading (order, text size, contrast); tapping (size, spacing, accidents); knowing what to do (the main action is clear); hard conditions (crowded and extreme states, dim rooms, bright sun, colour-blind users); nothing lost (everything that worked before still works).
 - **Faithful and buildable** (one more critic, only for mockups). Parts: same facts, choices, and rules as the real product; possible with its technology; which new art or licences it needs.
 
 ## Art

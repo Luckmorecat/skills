@@ -42,7 +42,7 @@ If the brief places known examples on this scale, such as the old version or a r
 
 In at most 400 words, unless the brief says otherwise:
 
-1. **Verdict:** SHIP, SHIP AFTER FIXES (which ones), or DO NOT SHIP, unless the brief gives other words. If you were asked to score, give the scores in its place: overall, then each part with a short reason.
+1. **Verdict:** SHIP, SHIP AFTER FIXES (which ones), or DO NOT SHIP, unless the brief gives other words. An open blocker always means DO NOT SHIP. If you were asked to score, give the scores in its place: overall, then each part with a short reason.
 2. **Findings**, most serious first. For each: severity, exact place (file and line, screen, or coordinates), what you did and what happened, and the smallest fix. Mark it **confirmed** or **suspected**.
 3. **Keep:** up to three things that work and that a fix should not damage.
 4. **Checked and fine**, and what you could not check.
