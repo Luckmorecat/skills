@@ -24,7 +24,7 @@ Critics judge finished work, unless the user names an earlier point.
 
 The user's own numbers, models, and critics win. If they say exactly who judges, use only those, even one critic alone in a gate; "at least one" leaves room for the defaults below. Before you start, say in one line which defaults you picked and, for a gate, the mark and when the rounds stop.
 
-When the work goes to another session, that session runs the critics: tell it to use this skill, or give it these files if it lacks them, and pass on the models, mark, limits, and merge rule the user gave.
+When the work goes to another session, that session runs the critics: tell it to use this skill, or give it these files if it lacks them, and pass on the models, mark, and limits the user gave.
 
 ## 2. Choose the critics
 
@@ -43,7 +43,7 @@ A builder on your model shares its taste, so more than one critic means more tha
 
 Start a round's critics in parallel, each as a fresh agent. Give each the absolute path of [CRITIC.md](CRITIC.md) to follow (paste its text when the critic runs on another machine) and a brief with:
 
-- the user's request for the work, word for word: what they want made, not what they said about critics, marks, or merging;
+- the user's request for the work, word for word: what they want made, not what they said about critics or marks;
 - the target, pinned: commit and base, or the final files, plus what to compare it with (the old version, a reference picture, styles the user rejected, a researcher's sources);
 - its lens, with the questions copied in, and where to start looking;
 - in a gate, the parts to score and their weights; any other critic gives only a verdict;
@@ -66,7 +66,7 @@ For visual work, show the user a first version before the critics start, then ca
 - **Hand the builder** (the agent that made the work, or you) **a short ranked list**, not the reports: place, cause, fix, and what must not be touched.
 - **Ask the user** before a fix that changes something they approved, widens the scope, or needs a fact or choice only they have. Meanwhile do what does not depend on the answer.
 
-Then run the affected tests or checks yourself. If a critic sends no usable report, for example because it could not open the target, correct its brief and start a fresh one. After a DO NOT SHIP, or a RETHINK on a plan, have one fresh critic judge the new version once, without mentioning the first verdict. If it says the same again, stop and bring it to the user, and hold any merge they asked for.
+Then run the affected tests or checks yourself. If a critic sends no usable report, for example because it could not open the target, correct its brief and start a fresh one. After a DO NOT SHIP, or a RETHINK on a plan, have one fresh critic judge the new version once, without mentioning the first verdict. If it says the same again, stop and bring it to the user.
 
 ## 5. Stand-in
 
@@ -74,7 +74,7 @@ One agent (Fable at high effort unless the user names another) answers the quest
 
 It may choose directions and send the work back for changes, up to five times in all. It does not score, because it would be judging its own choices: if the user set a mark, the finished work goes through a gate, as in [GATE.md](GATE.md), with one fresh critic on the stand-in's model, taking every lens that fits. Add others only if the user asked for them.
 
-Overrule it where it contradicts something the user approved. Merging, publishing, spending, and the last word on the result stay with the user.
+Overrule it where it contradicts something the user approved. Anything outside its area, and the last word on the result, stay with the user.
 
 ## 6. Report
 
@@ -86,4 +86,4 @@ Report after each round of a gate, then carry on without waiting, and report aga
 - what the critics still dislike, and anything they were told to skip that the user did not decide, such as a stand-in's choices;
 - what nobody could test, such as real phones or other browsers.
 
-A pass is not permission to merge or publish. Do that only if the user said so, for example "merge once Fable passes"; then first confirm that the named model gave the passing score on the exact version you are merging. If the critic they named passes but another does not, merge that version as they asked, end the gate, and report the other score. Ask first only if any critic has a blocker open. End with what you need the user to decide, if anything.
+End with what you need the user to decide, if anything.

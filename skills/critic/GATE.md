@@ -19,8 +19,6 @@ The work passes when, in one round and on the same version, every critic gives t
 - Work out each overall from its parts and weights, rounded to a tenth. If the critic's own figure is higher, use yours.
 - A critic that saw the mark and scored exactly that passes the work only if it has no should-fix open.
 
-If the user tied a merge to one critic, that critic's pass is enough to merge: see [Report](SKILL.md#6-report).
-
 Never average the critics, soften the brief, or repeat a round on unchanged work in the hope of better scores. Only the user can lower the mark.
 
 ## After each round
