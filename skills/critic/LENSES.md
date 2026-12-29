@@ -38,7 +38,7 @@ For a guide, a proposal, a skill, or a prompt. In a gate, one critic reads it wh
 
 ## Plan
 
-Critics attack the plan before anything is built. Each critic takes one of these (with two critics, one takes the first two) and gives a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score. If the user set a mark for the plan, every critic of the gate scores all three as parts.
+Critics attack the plan before anything is built. Each critic takes one of these (with two critics, one takes the first two) and gives a verdict (BUILD, BUILD AFTER CHANGES, or RETHINK) and no score. An open blocker always means RETHINK. If the user set a mark for the plan, every critic of the gate scores all three as parts.
 
 - **The people it is for:** does it give them what they want, and why would they care or come back?
 - **Numbers:** balance, cost, limits, and money, worked through with real cases and ways to abuse them.

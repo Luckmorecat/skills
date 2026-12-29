@@ -19,6 +19,8 @@ The work passes when, in one round and on the same version, every critic gives t
 - Work out each overall from its parts and weights, rounded to a tenth. If the critic's own figure is higher, use yours.
 - A critic that saw the mark and scored exactly that passes the work only if it has no should-fix open.
 
+If the user tied a merge to one critic, that critic's pass is enough to merge: see [Report](SKILL.md#6-report).
+
 Never average the critics, soften the brief, or repeat a round on unchanged work in the hope of better scores. Only the user can lower the mark.
 
 ## After each round
@@ -32,5 +34,7 @@ Never average the critics, soften the brief, or repeat a round on unchanged work
 **Stop without a pass** after two rounds in a row whose lowest overall score does not beat that of the best earlier round, or after five rounds. For example, lowest scores of 7.0, 7.4, 7.2, and 7.3 stop after the fourth round. Do not stop after one flat round; work has gone on to pass from there. "Loop until it passes" does not lift this limit, but a number of rounds from the user does. Bring the user the version with the best lowest score, what holds it back, and your recommendation: more rounds with a clearer direction, accept it as it is, or change the mark. If they ask for another run, do the number of rounds they say, or one, and keep comparing with the best score so far.
 
 **New direction:** when the user rejects the look or sends a new reference, start a new gate, with a new brief and rounds and best score counted from zero.
+
+**Other critics:** when the user adds or replaces a critic midway, compare scores only from that round on. The rounds already used still count toward the limit.
 
 If anything else changes after the last scored round, say what, and run one more round if it touches what the critics judged.
