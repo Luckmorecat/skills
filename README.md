@@ -1,6 +1,6 @@
 # Striker skills
 
-Twenty workflow skills for shaping an idea, resolving design decisions, auditing usability, adopting a chosen prototype into the current system, planning implementation, implementing work, delivering one green slice at a time or several in parallel, handing settled work to subagents, running Codex review loops, reviewing and committing changes, stripping comments, explaining a topic visually, and triaging Slack.
+Twenty-one workflow skills for shaping an idea, resolving design decisions, auditing usability, adopting a chosen prototype into the current system, planning implementation, implementing work, delivering one green slice at a time or several in parallel, handing settled work to subagents, judging work with independent critics, running Codex review loops, reviewing and committing changes, stripping comments, explaining a topic visually, and triaging Slack.
 
 ## Skills
 
@@ -21,6 +21,7 @@ Twenty workflow skills for shaping an idea, resolving design decisions, auditing
 | `run-plan` | Orchestrate a slice plan through subagents, recovering blockers or escalating them. |
 | `run-plan-parallel` | Run independent slices of a plan concurrently in isolated worktrees, integrating each onto the target branch. |
 | `code-review` | Review a pinned change against repository standards and an optional approved plan. |
+| `critic` | Judge work with independent critics, once or in scored rounds until it passes. |
 | `commit` | Group changes into semantic commits and create them. |
 | `no-comments` | Delete comments from a change through an isolated subagent and report refactor targets. Manual invocation only. |
 | `show-me` | Explain the current topic visually with diagrams, code-shape sketches, or an HTML artifact. Manual invocation only. |
@@ -46,6 +47,7 @@ Twenty workflow skills for shaping an idea, resolving design decisions, auditing
 | A prototype settled the UI or logic | `adopt`, then `contract`; `adopt` again when implementation raises discrepancies |
 | A breakdown needs revision or a slice needs preparation | `slice` with the existing plan and checkpoint |
 | Work is in and you want it checked | `code-review` |
+| Work or a plan should be judged on whether it is good enough, once or up to a mark | `critic` |
 | A worktree of changes needs to land as commits | `commit` |
 | Comments narrate a change or excuse workarounds | `no-comments`, then `design` or `land` for its open flags |
 | A discussion needs a picture | `show-me` |
@@ -78,6 +80,8 @@ Twenty workflow skills for shaping an idea, resolving design decisions, auditing
 
 `run-plan-parallel` follows `run-plan` but runs up to three eligible slices at once, each in its own worktree and branch from the current tip, with its own instances of the resources its verification needs. It requires a clean tree and serializes slices likely to touch the same files or to share a resource that cannot be duplicated. Workers follow `next-slice` but keep their checkpoints in per-slice files, leaving the rest of the plan directory to one subagent at a time. An integrator rebases and re-verifies each committed slice, then fast-forwards the target branch; a slice is complete only once integrated, and an interrupted integration resumes where it stopped. Blockers go through its own reconciler under the same autonomy rules as `run-plan`; gaps no slice owns become new slices.
 
+`critic` asks whether work is good enough for the person who asked for it. It runs one critic for a verdict, a gate of several critics that score in rounds until all of them give the mark (8.5 by default, one of them Fable at high effort), a critique of a plan before it is built, or a stand-in that answers questions such as taste for the user. Critics are fresh subagents that follow its `CRITIC.md` through one lens from `LENSES.md`. Their brief holds the user's own words and the pinned work, and leaves out the mark, earlier scores, and each other's findings. The main thread checks each claim and settles every finding. Scored rounds follow `GATE.md` and stop after two without progress or five in all.
+
 `no-comments` sends a fresh subagent to delete comments from the named files or the current diff, keeping only license headers, tool directives, public API docs, constraints imposed by code we cannot change, and a few suppressions. A comment excusing a surprise in our own code dies, and its symbol is flagged `MUST KILL` with the reshape that would make it obvious. The skill audits the sweep, restores deletions that meet an exception, fixes trivial flags, and reports the rest for `design` or `land` without refactoring further. Adapted from Comment Sicko in [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, © 2026 Lauren Tan).
 
 `sol-loop` runs a read-only GPT Sol review loop through its `bin/review` CLI (defaulting to `codex exec` with `gpt-6.2-sol` at `xhigh`, overridable via CLI flags or `SOL_LOOP_*` env vars), resuming the same Codex thread for later rounds with fresh-thread fallback including prior findings, cumulative usage tracking, and before/after diff stats. It answers each finding with the smallest fix or evidence-backed pushback, stops at approval or `nit`-only (or after three rounds, five for security/auth/data-loss/concurrency risks), and never pushes unless asked. Adapted from sol-loop in [tstack](https://github.com/t3dotgg/tstack/tree/main/skills/sol-loop) (MIT, © 2026 Theo Browne), with the T3 orchestrator route replaced by the Codex CLI.
@@ -109,7 +113,7 @@ List the available skills:
 npx skills add Luckmorecat/skills --list
 ```
 
-Install all twenty globally for Codex:
+Install all twenty-one globally for Codex:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent codex --skill '*' --yes
@@ -128,7 +132,7 @@ npx skills add Luckmorecat/skills --global --agent codex \
 
 ## Install for Claude Code
 
-Install all twenty globally for Claude Code:
+Install all twenty-one globally for Claude Code:
 
 ```bash
 npx skills add Luckmorecat/skills --global --agent claude-code --skill '*' --yes
